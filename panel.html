@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chess helper</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 12px; font: 14px/1.4 system-ui, sans-serif; background: #131f24; color: #e5eef2; }
+  h1 { font-size: 15px; margin: 0 0 10px; color: #58cc02; }
+  button { background: #58cc02; color: #0b2300; border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
+  button.secondary { background: #2b3d45; color: #e5eef2; }
+  button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+  label { display: flex; gap: 6px; align-items: center; font-size: 12px; color: #9fb3bd; }
+  select { background: #2b3d45; color: #e5eef2; border: 0; border-radius: 6px; padding: 4px; }
+  #status { padding: 8px 10px; border-radius: 10px; background: #202f36; margin-bottom: 10px; min-height: 20px; }
+  #status.warn { border-left: 4px solid #ffc800; }
+  #status.err { border-left: 4px solid #ff4b4b; }
+  #status.ok { border-left: 4px solid #58cc02; }
+  ol { list-style: none; padding: 0; margin: 0 0 10px; }
+  li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #202f36; border-radius: 10px; margin-bottom: 6px; }
+  li .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #0b2300; }
+  li:nth-child(1) .n { background: #58cc02; } li:nth-child(2) .n { background: #ffc800; } li:nth-child(3) .n { background: #ff9640; }
+  li .san { font-weight: 800; font-size: 16px; min-width: 60px; }
+  li .ev { margin-left: auto; color: #9fb3bd; font-variant-numeric: tabular-nums; }
+  details { color: #9fb3bd; font-size: 12px; }
+  canvas { max-width: 100%; border-radius: 8px; margin-top: 6px; }
+  code { word-break: break-all; }
+  .hint { font-size: 12px; color: #9fb3bd; margin-top: 10px; }
+</style>
+</head>
+<body>
+  <h1>Duolingo Chess Helper <small id="ver" style="color:#9fb3bd;font-weight:400"></small></h1>
+  <div class="row">
+    <button id="select">1. Select board</button>
+    <button id="analyse">Analyse now</button>
+    <button id="auto" class="secondary">Auto: off</button>
+  </div>
+  <div class="row">
+    <label>Suggest for
+      <select id="who"><option value="auto">auto (my turn)</option><option value="bottom">bottom side</option><option value="top">top side</option></select>
+    </label>
+    <label>Lines
+      <select id="lines"><option>1</option><option>2</option><option selected>3</option></select>
+    </label>
+    <label>Think
+      <select id="time"><option value="600">fast</option><option value="1500" selected>normal</option><option value="4000">deep</option></select>
+    </label>
+  </div>
+  <div class="row"><button id="grant" class="secondary" style="display:none">Grant screenshot access</button></div>
+  <div id="status" class="warn">Open a Duolingo chess match, click &ldquo;Select board&rdquo; and drag over the board.</div>
+  <ol id="moves"></ol>
+  <details><summary>Debug</summary>
+    <div>FEN: <code id="fen">-</code></div>
+    <canvas id="dbg" width="320" height="320"></canvas>
+  </details>
+  <div class="hint">Select the board again if you resize the window or open/close this panel. Practice aid, runs fully local.</div>
+  <script src="templates.js"></script>
+  <script src="vision.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

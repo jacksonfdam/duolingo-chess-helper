@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Duolingo Chess Helper (local)",
+  "version": "0.1.7",
+  "description": "Practice aid for Duolingo chess: reads the board from a screenshot and shows engine move suggestions. Local only.",
+  "permissions": ["activeTab", "sidePanel", "storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Chess helper" },
+  "side_panel": { "default_path": "panel.html" },
+  "content_scripts": [
+    { "matches": ["https://*.duolingo.com/*", "https://*.chess.com/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ]
+}

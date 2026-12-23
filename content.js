@@ -3,7 +3,7 @@
   if (window.__chessHelperLoaded) return;
   window.__chessHelperLoaded = true;
 
-  const key = () => `rect:${innerWidth}x${innerHeight}`;
+  const key = () => `rect:${location.hostname}:${innerWidth}x${innerHeight}`;
   let lastDraw = null;
   let canvas = null;
 

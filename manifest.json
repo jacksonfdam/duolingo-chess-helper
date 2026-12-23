@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Duolingo Chess Helper (local)",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Practice aid for Duolingo chess: reads the board from a screenshot and shows engine move suggestions. Local only.",
   "permissions": ["activeTab", "sidePanel", "storage", "scripting"],
   "host_permissions": ["<all_urls>"],

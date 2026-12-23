@@ -4,6 +4,8 @@ Works on Duolingo matches and on Chess.com bot games (chess.com/play/computer on
 
 ![Side panel with ranked moves and arrows drawn on the Duolingo board](docs/screenshot.png)
 
+![Same panel on a Chess.com bot game](docs/screenshot-chesscom.png)
+
 Practice aid: reads the board from a screenshot of the tab and shows the best 1-3 moves as arrows
 on the board plus a list in the side panel. Fully local, no network, no dependencies.
 

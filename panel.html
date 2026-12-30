@@ -19,10 +19,14 @@
   #status.ok { border-left: 4px solid #58cc02; }
   ol { list-style: none; padding: 0; margin: 0 0 10px; }
   li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #202f36; border-radius: 10px; margin-bottom: 6px; }
-  li .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #0b2300; }
+  li .n { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #0b2300; }
   li:nth-child(1) .n { background: #58cc02; } li:nth-child(2) .n { background: #ffc800; } li:nth-child(3) .n { background: #ff9640; }
   li .san { font-weight: 800; font-size: 16px; min-width: 60px; }
-  li .ev { margin-left: auto; color: #9fb3bd; font-variant-numeric: tabular-nums; }
+  li .tags { font-size: 12px; color: #ffc800; }
+  li .to { display: block; color: #9fb3bd; }
+  li .ev { margin-left: auto; text-align: right; font-size: 12px; white-space: pre; flex: none; color: #9fb3bd; font-variant-numeric: tabular-nums; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0 0 10px; padding: 8px 10px; background: #202f36; border-radius: 10px; }
+  dt { color: #9fb3bd; } dd { margin: 0; font-weight: 700; }
   details { color: #9fb3bd; font-size: 12px; }
   canvas { max-width: 100%; border-radius: 8px; margin-top: 6px; }
   code { word-break: break-all; }
@@ -40,6 +44,9 @@
     <label>Suggest for
       <select id="who"><option value="auto">auto (my turn)</option><option value="bottom">bottom side</option><option value="top">top side</option></select>
     </label>
+    <label>Style
+      <select id="style"><option value="balanced" selected>balanced</option><option value="aggressive">aggressive</option></select>
+    </label>
     <label>Lines
       <select id="lines"><option>1</option><option>2</option><option selected>3</option></select>
     </label>
@@ -49,6 +56,10 @@
   </div>
   <div class="row"><button id="grant" class="secondary" style="display:none">Grant screenshot access</button></div>
   <div id="status" class="warn">Open a Duolingo chess match, click &ldquo;Select board&rdquo; and drag over the board.</div>
+  <dl>
+    <dt>Opening</dt><dd id="opening">-</dd>
+    <dt>Last move</dt><dd id="last">-</dd>
+  </dl>
   <ol id="moves"></ol>
   <details><summary>Debug</summary>
     <div>FEN: <code id="fen">-</code></div>
@@ -57,6 +68,12 @@
   <div class="hint">Select the board again if you resize the window or open/close this panel. Practice aid, runs fully local.</div>
   <script src="templates.js"></script>
   <script src="vision.js"></script>
+  <script src="engine.js"></script>
+  <script src="tactics.js"></script>
+  <script src="style.js"></script>
+  <script src="openings.js"></script>
+  <script src="names.js"></script>
+  <script src="uci.js"></script>
   <script src="panel.js"></script>
 </body>
 </html>

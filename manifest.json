@@ -5,6 +5,7 @@
   "description": "Practice aid for Duolingo chess: reads the board from a screenshot and shows engine move suggestions. Local only.",
   "permissions": ["activeTab", "sidePanel", "storage", "scripting"],
   "host_permissions": ["<all_urls>"],
+  "content_security_policy": { "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" },
   "background": { "service_worker": "background.js" },
   "action": { "default_title": "Chess helper" },
   "side_panel": { "default_path": "panel.html" },

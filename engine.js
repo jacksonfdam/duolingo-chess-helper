@@ -381,7 +381,7 @@
     return { fen, legalCount: legal.length, inCheck: pos.inCheck(pos.side), moves: result };
   }
 
-  const api = { Position, analyse, sqName, sqFrom };
+  const api = { Position, analyse, sqName, sqFrom, mFrom, mTo, mPromo, mFlags, VAL };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.ChessEngine = api;
 })(typeof self !== 'undefined' ? self : globalThis);

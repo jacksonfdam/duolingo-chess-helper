@@ -17,7 +17,6 @@
     const host = u.hostname;
     if (/(^|\.)duolingo\.com$/.test(host)) skin = 'duolingo';
     else if (/(^|\.)chess\.com$/.test(host) && /^\/play\/computer(\/|$)/.test(u.pathname)) skin = 'chesscom'
-    else if (/(^|\.)chess\.com$/.test(host) && /^\/game(\/|$)/.test(u.pathname)) skin = 'chesscom'
     else throw new Error('Only works on Duolingo matches and Chess.com bot games (chess.com/play/computer).');
     return t;
   }
